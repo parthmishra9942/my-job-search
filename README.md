@@ -14,6 +14,19 @@
 [![ATS Compliant](https://img.shields.io/badge/ATS-Strictly%201--Page-green.svg)](documents/cv/Parth_Mishra_Resume.pdf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+---
+
+## 🎬 Autopilot Showcase
+
+<div align="center">
+  <img src="media/demo.gif" alt="Autonomous Career Engine Showcase" width="800" style="border-radius: 12px; box-shadow: 0 16px 36px rgba(0,0,0,0.3);" />
+  <p><i>Autonomous Headless Sourcing → Strict 0-YOE Qualification Filter → Automated Dispatch & Real-Time Tracking.</i></p>
+</div>
+
+> 📹 **Full Showcase Video:** [`media/showcase.mp4`](media/showcase.mp4)
+
+---
+
 An end-to-end autonomous career operations engine engineered by **Parth Mishra** to automate high-velocity campus placement workflows and off-campus tech applications without compromising quality, authenticity, or ATS compliance.
 
 ---
