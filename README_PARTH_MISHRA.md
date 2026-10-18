@@ -3,7 +3,7 @@
 > **Portfolio & Architectural Documentation**  
 > **Author:** [Parth Mishra](https://github.com/parthmishra9942)  
 > *Final-Year B.Tech Computer Science Engineering (Specialization in AI/ML) @ VIT Bhopal University (2023–2027)*  
-> **Direct Contact:** [Email](mailto:parthmishra9942@gmail.com) | [LinkedIn](https://linkedin.com/in/parth-mishra-4b7578242) | [Portfolio](https://ai-portfolio-beige-xi.vercel.app/) | [LeetCode](https://leetcode.com/u/parth213g)
+> **Direct Contact:** [Email](mailto:parthmishra9942@gmail.com) | [LinkedIn](https://linkedin.com/in/parth-mishra-4b7578242) | [Portfolio](https://parthh.runs-on.dev/) | [LeetCode](https://leetcode.com/u/parth213g)
 
 ---
 

@@ -2,12 +2,13 @@
 
 > **Engineered by [Parth Mishra](https://github.com/parthmishra9942)**  
 > *Final-Year B.Tech Computer Science Engineering (AI/ML) @ VIT Bhopal University*  
-> **Connect:** [LinkedIn](https://linkedin.com/in/parth-mishra-4b7578242) | [Portfolio](https://ai-portfolio-beige-xi.vercel.app/) | [LeetCode](https://leetcode.com/u/parth213g) | [Email](mailto:parthmishra9942@gmail.com)
+> **Connect:** [LinkedIn](https://linkedin.com/in/parth-mishra-4b7578242) | [Portfolio](https://parthh.runs-on.dev/) | [LeetCode](https://leetcode.com/u/parth213g) | [Email](mailto:parthmishra9942@gmail.com)
 
 <p align="center">
   <img src="assets/mascot/pip_flight_loop.gif" alt="Autonomous Career Engine Mascot" width="160">
 </p>
 
+[![Portfolio](https://img.shields.io/badge/Portfolio-parthh.runs--on.dev-0284c7?style=for-the-badge&logo=googlechrome&logoColor=white)](https://parthh.runs-on.dev)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://python.org)
 [![LaTeX Engine](https://img.shields.io/badge/LaTeX-XeTeX-navy.svg)](https://miktex.org)
 [![Agentic AI](https://img.shields.io/badge/AI-Antigravity%20%7C%20Claude-orange.svg)](https://github.com/parthmishra9942/my-job-search)
