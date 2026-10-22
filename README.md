@@ -219,10 +219,18 @@ gh repo fork parthmishra9942/my-job-search --clone
 cd my-job-search
 ```
 
-> [!IMPORTANT]
-> A fork of this public repository is public by default. Also, the setup workflow may write personal information into tracked files.
+> > [!IMPORTANT]
+> A fork of this public repository is public by default. Also, `/setup` writes personal information into tracked files.
 >
-> If you are using this project for your own job search, review [SETUP.md](SETUP.md) and its section on pulling upstream updates before configuring your personal data. Use a private repository for private candidate information.
+> If you are using this project for your own job search, review [SETUP.md](SETUP.md) and see [Section 8 of SETUP.md](SETUP.md#8-pulling-upstream-updates-into-your-fork) for instructions on pulling upstream updates while keeping your personal data private. Use a private repository for private candidate information.
+=======
+> **A fork of this repo is always public** — GitHub does not allow private forks of
+> public repositories — and `/setup` writes your real personal data (name,
+> contact details, employment history) into **tracked** files.
+> If this copy is for your own job search rather than for contributing changes back,
+see [Section 8 of SETUP.md](SETUP.md#8-pulling-upstream-updates-into-your-fork)
+for instructions on configuring a private remote.
+>>>>>>> 023df9f (docs: fix fork privacy guidance)
 
 ### 2. Set up the Python environment
 
