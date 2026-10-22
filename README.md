@@ -8,113 +8,205 @@
   <img src="assets/mascot/pip_flight_loop.gif" alt="Autonomous Career Engine Mascot" width="160">
 </p>
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-parthh.runs--on.dev-0284c7?style=for-the-badge&logo=googlechrome&logoColor=white)](https://parthh.runs-on.dev)
-[![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://python.org)
-[![LaTeX Engine](https://img.shields.io/badge/LaTeX-XeTeX-navy.svg)](https://miktex.org)
-[![Agentic AI](https://img.shields.io/badge/AI-Antigravity%20%7C%20Claude-orange.svg)](https://github.com/parthmishra9942/my-job-search)
-[![ATS Compliant](https://img.shields.io/badge/ATS-Strictly%201--Page-green.svg)](documents/cv/Parth_Mishra_Resume.pdf)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+<p align="center">
+  <a href="https://parthh.runs-on.dev"><img src="https://img.shields.io/badge/Portfolio-parthh.runs--on.dev-0284c7?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"></a>
+  <a href="https://python.org"><img src="https://img.shields.io/badge/Python-3.12-blue.svg" alt="Python 3.12"></a>
+  <a href="https://miktex.org"><img src="https://img.shields.io/badge/LaTeX-XeTeX-navy.svg" alt="LaTeX Engine"></a>
+  <a href="https://github.com/parthmishra9942/my-job-search"><img src="https://img.shields.io/badge/AI-Antigravity%20%7C%20Claude-orange.svg" alt="Agentic AI"></a>
+  <a href="documents/cv/Parth_Mishra_Resume.pdf"><img src="https://img.shields.io/badge/ATS-1--Page%20Resume-green.svg" alt="One-page resume"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT License"></a>
+</p>
 
 ---
 
 ## 🎬 Autopilot Showcase
 
 <div align="center">
-  <img src="media/demo.gif" alt="Autonomous Career Engine Showcase" width="800" style="border-radius: 12px; box-shadow: 0 16px 36px rgba(0,0,0,0.3);" />
-  <p><i>Autonomous Headless Sourcing → Strict 0-YOE Qualification Filter → Automated Dispatch & Real-Time Tracking.</i></p>
+  <img src="media/demo.gif" alt="Autonomous Career Engine Showcase" width="800">
+  <p><i>Job sourcing → Eligibility filtering → Application workflow support → Tracking and notifications.</i></p>
 </div>
 
-> 📹 **Full Showcase Video:** [`media/showcase.mp4`](media/showcase.mp4)
+> 📹 **Full Showcase Video:** [media/showcase.mp4](media/showcase.mp4)
 
 ---
 
-An end-to-end autonomous career operations engine engineered by **Parth Mishra** to automate high-velocity campus placement workflows and off-campus tech applications without compromising quality, authenticity, or ATS compliance.
+## 🚀 Overview
+
+An autonomous career operations project built by **Parth Mishra** to streamline campus placement monitoring and off-campus job-search workflows.
+
+The repository brings together email monitoring, job sourcing, resume generation, application tracking, and notification tools. Its goal is to reduce repetitive work while preserving control over candidate information and application quality.
+
+The system combines Python automation, email protocols, TypeScript-based portal CLI tools, and a LaTeX resume workflow.
 
 ---
 
 ## 💡 The Problem & Genesis
 
-As a final-year Computer Science (AI/ML) undergrad at VIT Bhopal, managing college placement drives alongside external tech applications created extreme operational friction:
+As a Computer Science (AI/ML) undergraduate at VIT Bhopal, managing campus placement announcements alongside off-campus opportunities can involve several repetitive tasks:
 
-1. **Information Overload:** Over 80+ daily campus emails containing announcements, eligibility lists, and Google Forms with tight 2-to-4 hour closing windows.
-2. **Missing Crucial Windows:** Urgent registration links (e.g. Neo PAT, Super Dream 11 LPA drives) easily buried under general student correspondence.
-3. **Application Fatigue:** Manually adjusting resumes, calculating ATS compatibility, and attaching PDFs across dozens of portals led to human error or generic submissions.
+1. **Information overload:** Placement announcements, eligibility lists, registration forms, and application deadlines arrive through multiple channels.
+2. **Missed deadlines:** Important registration links can get buried under routine email.
+3. **Application fatigue:** Finding suitable roles, preparing tailored documents, and tracking submissions takes time.
+4. **Fragmented tracking:** Application responses, interview invitations, and next steps can be difficult to manage in one workflow.
 
-**The Solution:** Rather than relying on fragile third-party mass-apply bots that spam generic resumes, this repository implements a **deterministic agentic architecture** running locally on Python, IMAP/SMTP protocols, and XeLaTeX.
+### The solution
+
+This project provides a collection of automation tools for job discovery, campus placement email monitoring, document generation, and application tracking.
+
+The architecture emphasizes deterministic workflows and configurable rules rather than blindly submitting generic applications.
 
 ---
 
 ## 🏗️ System Architecture
 
-```
-                  +-------------------------------------------------------+
-                  |         AUTONOMOUS CAREER OPERATIONS ENGINE           |
-                  |                   (Parth Mishra)                      |
-                  +-------------------------------------------------------+
-                                              |
-     +----------------------------------------+----------------------------------------+
-     |                                        |                                        |
-     v                                        v                                        v
-+------------------------+       +------------------------+       +------------------------+
-| 1. MULTI-PORTAL        |       | 2. T&P "GOD BLESS YOU" |       | 3. DETERMINISTIC ATS   |
-|    JOB SCRAPER         |       |    INBOX MONITOR       |       |    RESUME COMPILER     |
-+------------------------+       +------------------------+       +------------------------+
-| - LinkedIn Search API  |       | - IMAP SSL Mail Daemon |       | - XeLaTeX Build Engine |
-| - Freehire Aggregator  |       | - Pattern & CTC Parser |       | - Strictly 1-Page      |
-| - Semantic ATS Matcher |       | - Neo PAT Link Extractor|       | - Zero Text Overflow   |
-| - Duplicate Filter     |       | - CGPA Cutoff Checker  |       | - PDF Text Layer Check |
-+------------------------+       +------------------------+       +------------------------+
-             |                                |                                |
-             +--------------------------------+--------------------------------+
-                                              |
-                                              v
-                              +-------------------------------+
-                              | 4. VERIFIED DISPATCH & TRACK  |
-                              +-------------------------------+
-                              | - SMTP TLS Handshake          |
-                              | - Tailored Cover Letters      |
-                              | - CSV Timestamped Logging     |
-                              | - Proactive TTS Audio Alerts  |
-                              +-------------------------------+
+```text
+                 +------------------------------------------+
+                 | AUTONOMOUS CAREER OPERATIONS ENGINE      |
+                 |              Parth Mishra                |
+                 +------------------------------------------+
+                                  |
+          +-----------------------+-----------------------+
+          |                       |                       |
+          v                       v                       v
++---------------------+ +---------------------+ +---------------------+
+| 1. JOB SOURCING     | | 2. PLACEMENT INBOX  | | 3. RESUME COMPILER  |
+|                     | |    MONITOR           | |                     |
++---------------------+ +---------------------+ +---------------------+
+| Portal CLI tools    | | IMAP over SSL       | | XeLaTeX             |
+| Job search scripts  | | Notice detection    | | ATS-readable PDF    |
+| Role matching       | | Eligibility checks  | | PDF verification    |
+| Duplicate filtering | | Deadline extraction | | One-page validation |
++---------------------+ +---------------------+ +---------------------+
+          |                       |                       |
+          +-----------------------+-----------------------+
+                                  |
+                                  v
+                     +--------------------------+
+                     | 4. TRACKING & ALERTS     |
+                     +--------------------------+
+                     | Application tracking     |
+                     | Email response monitoring|
+                     | Interview notifications  |
+                     | Optional voice alerts    |
+                     +--------------------------+
 ```
 
 ---
 
 ## ⚡ Core Modules
 
-### 1. Autonomous Job Scraper (`tools/multi_platform_scraper.py`)
-- Searches live roles across LinkedIn, Freehire, and tech boards.
-- Targets roles tailored to: SDE Intern, Python Developer, FastAPI Backend Engineer, AI/ML Specialist.
-- Evaluates candidate profile alignment using automated keyword density and semantic scoring.
+### 1. Multi-Platform Job Scraper
 
-### 2. Campus Placement "God Bless You" Mail Scanner (`tools/college_placement_inbox_monitor.py`)
-- Connects securely to college email via IMAP SSL.
-- Identifies official Placement & Training (PAT) notices using sign-off signatures (*"God Bless You"*, *"Best Wishes"*).
-- Extracts critical parameters:
-  - **Company & Role:** e.g., VComply Technologies (11 LPA Super Dream).
-  - **Eligibility Verification:** Compares cutoff requirements against candidate credentials (CGPA 8.67).
-  - **Deadline Extraction:** Flags time-sensitive registration windows (e.g. *"Today by 5:00 PM"*).
-  - **Shortlist Hunter:** Automatically inspects attached `.xlsx` sheets and Google Sheets for student registration numbers (`23BAI10539`) and Neo PAT IDs.
+**File:** `tools/multi_platform_scraper.py`
 
-### 3. Strictly 1-Page XeLaTeX Resume Engine (`documents/cv/Parth_Mishra_Resume.tex`)
-- High-performance, clean typographic layout built with Latin Modern fonts and deep navy blue styling (`RGB{20, 50, 125}`).
-- Symmetrical geometry (`0.45in` margins) engineered to fill 100% of the page vertical space with zero awkward bottom gaps.
-- Automated verification via `tools/verify_pdf.py` guaranteeing exact 1-page compliance and extractable ATS text layer.
+- Supports job discovery workflows across configured job platforms.
+- Helps identify roles relevant to software development, Python, backend engineering, and AI/ML.
+- Supports profile-alignment and keyword-based matching.
+- Helps reduce duplicate or irrelevant opportunities.
 
-### 4. Application Dispatch & Real-Time Alert Engine (`tools/personal_inbox_monitor.py` & `tools/run_all_monitors.py`)
-- Background monitors that keep track of application responses, interview invitations, and Google Meet/Zoom links.
-- Logs all submitted applications to `job_search_tracker.csv`.
-- Optional Edge-TTS voice daemon that provides audible J.A.R.V.I.S.-style reminders when deadlines approach.
+The availability and behavior of individual sources depend on their current interfaces and local configuration.
+
+### 2. Campus Placement Inbox Monitor
+
+**File:** `tools/college_placement_inbox_monitor.py`
+
+Monitors configured college placement emails to help identify relevant campus opportunities and time-sensitive announcements.
+
+- **Secure email access:** Uses IMAP over SSL to connect to the configured mailbox.
+- **Placement notice detection:** Identifies relevant PAT announcements using supported email patterns and signatures.
+- **Opportunity extraction:** Helps identify company names, job roles, eligibility criteria, compensation details, and deadlines when present in the message.
+- **Eligibility checks:** Compares extracted requirements with the configured candidate profile.
+- **Shortlist assistance:** Supports inspection of relevant spreadsheet attachments and linked registration information where implemented.
+- **Deadline awareness:** Helps surface urgent registration windows and placement announcements.
+
+**Related workflow:** `tools/run_all_monitors.py`
+
+Configure email credentials locally before running the monitor. Do not commit passwords, mailbox contents, student records, or other private data.
+
+### 3. One-Page XeLaTeX Resume Engine
+
+**Primary source:** `documents/cv/Parth_Mishra_Resume.tex`
+
+- Uses LaTeX to generate a consistently formatted resume.
+- Targets a compact, one-page layout.
+- Supports a clean typographic design and navy-blue styling.
+- Provides PDF verification through `tools/verify_pdf.py`.
+
+The generated PDF should be checked after each resume change to confirm its page count, layout, and extractable text.
+
+### 4. Application Tracking & Response Monitoring
+
+**Related files:**
+- `tools/personal_inbox_monitor.py`
+- `tools/run_all_monitors.py`
+
+The monitoring workflow helps manage job-search communications and follow-up tasks.
+
+- Monitors configured inboxes for relevant application responses.
+- Helps surface interview invitations and meeting information.
+- Supports application tracking through `job_search_tracker.csv`.
+- Can integrate with optional text-to-speech notifications where configured.
+
+### 5. Portal CLI Type Checking
+
+**Portal configurations:**
+- `.agents/skills/jobbank-search/cli/tsconfig.json`
+- `.agents/skills/jobdanmark-search/cli/tsconfig.json`
+- `.agents/skills/jobindex-search/cli/tsconfig.json`
+- `.agents/skills/jobnet-search/cli/tsconfig.json`
+
+These TypeScript configurations include the `DOM` library alongside `ESNext` to provide the browser API type definitions required by the relevant CLI checks.
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Core Runtime:** Python 3.12 (Standard Library, IMAP, SMTP, BeautifulSoup, OpenPyXL, Pillow)
-- **Typesetting & PDF Engine:** MiKTeX / XeLaTeX
-- **Agentic Workflow Framework:** Google Antigravity & Claude Code Agent Skills
-- **Audio & Media Production:** Microsoft Edge-TTS, FFmpeg 8.1.2
-- **Data & APIs:** RESTful JSON APIs, PostgreSQL, CSV Logging
+| Area | Technologies |
+|---|---|
+| Core automation | Python 3.12 |
+| Email workflows | IMAP over SSL, SMTP |
+| Job discovery | Python scripts and configured portal CLI tools |
+| TypeScript tooling | TypeScript, Bun, DOM type definitions |
+| Resume generation | XeLaTeX, MiKTeX |
+| Data processing | JSON, CSV, OpenPyXL |
+| Media and notifications | FFmpeg, Microsoft Edge-TTS |
+| Database and data integrations | PostgreSQL and configured APIs |
+| Development workflow | Git, GitHub Actions, Claude Code, Google Antigravity |
+
+The exact dependencies and supported commands are defined by the relevant project configuration files.
+
+---
+
+## ✅ Continuous Integration & Quality Checks
+
+The repository uses GitHub Actions to validate supported workflows.
+
+Checks include portal CLI validation and example document compilation, among other configured jobs.
+
+### Latest verified CI result
+
+- **16 successful checks**
+- **2 skipped checks**
+- **Overall result:** All checks passed
+
+[View GitHub Actions workflows](https://github.com/parthmishra9942/my-job-search/actions)
+
+### TypeScript DOM compatibility fix
+
+The following portal CLI TypeScript configurations were updated to include `"DOM"` alongside `"ESNext"` in the `lib` option:
+
+```json
+"lib": ["ESNext", "DOM"]
+```
+
+Affected portal configurations:
+
+- `jobbank-search`
+- `jobdanmark-search`
+- `jobindex-search`
+- `jobnet-search`
+
+This supplies TypeScript definitions for APIs such as `Response`, `Headers`, `URL`, and `URLSearchParams` used by the relevant code and tests.
 
 ---
 
@@ -128,42 +220,88 @@ cd my-job-search
 ```
 
 > [!IMPORTANT]
-> **A fork of this repo is always public** — GitHub does not allow private forks of
-> public repositories — and `/setup` writes your real personal data (name,
-> contact details, employment history) into **tracked** files.
-> If this copy is for your own job search rather than for contributing changes back,
-> follow [SETUP.md section 8](SETUP.md#8-pulling-upstream-updates-into-your-fork) to configure a private remote.
+> A fork of this public repository is public by default. Also, the setup workflow may write personal information into tracked files.
+>
+> If you are using this project for your own job search, review [SETUP.md](SETUP.md) and its section on pulling upstream updates before configuring your personal data. Use a private repository for private candidate information.
 
-### 2. Set Up Environment
-```bash
+### 2. Set up the Python environment
+
+From the repository root:
+
+```powershell
 python -m venv .venv
-.\.venv\Scripts\activate
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 3. Compile the 1-Page ATS Resume
-```bash
+On systems where PowerShell script activation is unavailable, you can invoke the environment's Python directly:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+### 3. Compile the resume
+
+Ensure XeLaTeX is installed and available on your `PATH`.
+
+```powershell
 cd documents/cv
 xelatex -interaction=nonstopmode Parth_Mishra_Resume.tex
 python ../../tools/verify_pdf.py Parth_Mishra_Resume.pdf
 ```
 
-### 4. Run the Placement Inbox Scanner
-```bash
-# Set up secure IMAP credentials (stored locally in gitignored config)
-python tools/college_placement_inbox_monitor.py --setup
+Review the generated PDF to verify the layout and extracted text.
 
-# Execute live scan
+### 4. Configure and run the placement inbox monitor
+
+From the repository root:
+
+```powershell
+python tools/college_placement_inbox_monitor.py --help
+```
+
+Review the available options, then configure the required email credentials using the setup command supported by your version of the script.
+
+If your version supports the setup option shown below:
+
+```powershell
+python tools/college_placement_inbox_monitor.py --setup
+```
+
+Run a scan using the supported command:
+
+```powershell
 python tools/college_placement_inbox_monitor.py
 ```
 
-### 5. Run the Multi-Platform Scraper
-```bash
+Keep mailbox credentials in local, gitignored configuration. Never commit credentials or private email data.
+
+### 5. Run the multi-platform scraper
+
+Check the script's available options:
+
+```powershell
+python tools/multi_platform_scraper.py --help
+```
+
+If your installed version supports the target and role arguments:
+
+```powershell
 python tools/multi_platform_scraper.py --target linkedin --role "SDE Intern"
 ```
 
-### 6. Generate the LinkedIn Showcase Video
-```bash
+### 6. Generate the LinkedIn showcase video
+
+Review the available options first:
+
+```powershell
+python tools/generate_linkedin_video.py --help
+```
+
+If no command-line options are required:
+
+```powershell
 python tools/generate_linkedin_video.py
 ```
 
@@ -171,19 +309,41 @@ python tools/generate_linkedin_video.py
 
 ## 👤 Candidate Profile & Credentials
 
-This repository is configured for **Parth Mishra**:
-- **Education:** B.Tech Computer Science & Engineering (AI/ML), VIT Bhopal University (2023–2027) | **CGPA: 8.67**
-- **Competitive Programming:** 200+ algorithmic problems solved across LeetCode, GeeksforGeeks, and HackerRank (Two Pointers, Sliding Window, Trees, Graphs, Dynamic Programming).
-- **Verified Certifications:**
-  - *Oracle Certified Foundations Associate — Agentic AI* (Oracle University, 2026)
-  - *Applied Machine Learning in Python* (University of Michigan / Coursera, Credential: `G1Q6ZYPKPWP4`)
-- **Key Projects:**
-  - [VectorDB](https://github.com/parthmishra9942/vectordb-python): In-memory vector database with HNSW graph traversal and RAG pipeline.
-  - [Insta Insights](https://github.com/parthmishra9942/insta-insights-api): Full-stack mobile analytics and license manager (React Native, Node.js, PostgreSQL).
-  - [Autonomous Placement Engine](https://github.com/parthmishra9942/my-job-search): This automated career workflow system.
+This repository's showcased candidate profile is configured for **Parth Mishra**.
+
+- **Education:** B.Tech Computer Science & Engineering (AI/ML), VIT Bhopal University (2023–2027)
+- **CGPA:** **8.67**
+- **Competitive programming:** 200+ algorithmic problems solved across LeetCode, GeeksforGeeks, and HackerRank, covering topics such as two pointers, sliding windows, trees, graphs, and dynamic programming.
+
+### Certifications
+
+- *Oracle Certified Foundations Associate — Agentic AI* — Oracle University, 2026
+- *Applied Machine Learning in Python* — University of Michigan / Coursera  
+  Credential: `G1Q6ZYPKPWP4`
+
+### Selected projects
+
+- **[VectorDB](https://github.com/parthmishra9942/vectordb-python):** In-memory vector database featuring HNSW graph traversal and a retrieval-augmented generation (RAG) pipeline.
+- **[Insta Insights](https://github.com/parthmishra9942/insta-insights-api):** Full-stack mobile analytics and license management project using React Native, Node.js, and PostgreSQL.
+- **[Autonomous Placement Engine](https://github.com/parthmishra9942/my-job-search):** Career workflow automation for job sourcing, campus placement monitoring, and application tracking.
+
+---
+
+## 🔐 Privacy & Security
+
+This project may interact with personal emails, candidate profiles, resumes, job application records, and student information.
+
+Follow these precautions:
+
+- Never commit API keys, passwords, email credentials, session cookies, or access tokens.
+- Keep private candidate information and application records out of public repositories.
+- Review `git status` and `git diff --cached` before committing.
+- Stage only the files required for a change instead of blindly using `git add .`.
+- Use a private repository for personal job-search data.
+- Verify what a script reads, writes, sends, or uploads before running it against real accounts.
 
 ---
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
