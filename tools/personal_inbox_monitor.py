@@ -155,10 +155,30 @@ def load_tracked_companies() -> list[str]:
 
 
 def is_job_related_email(subject: str, sender: str, body: str) -> bool:
-    """Detect if an incoming email is related to job applications, interviews, tests, or recruiters."""
+    """Detect if an incoming email is related to tech job applications, interviews, tests, or recruiters."""
     combined = f"{subject}\n{sender}\n{body}".lower()
-    
-    # Check ATS domains
+
+    non_tech_patterns = [
+        r"teacher", r"teaching", r"tutor", r"faculty", r"lecturer", r"instructor",
+        r"\bsales\b", r"business development", r"\bbdr\b", r"\bsdr\b", r"telecaller", r"telesales",
+        r"customer support", r"customer care", r"voice process", r"\bbpo\b", r"\bkpo\b",
+        r"content writer", r"copywriter", r"human resources", r"\bhr\b",
+        r"accountant", r"accounting", r"data entry"
+    ]
+    tech_patterns = [
+        r"developer", r"engineer", r"software", r"programmer", r"coding",
+        r"ai\b", r"ml\b", r"machine learning", r"data science", r"data engineer",
+        r"sde", r"sdet", r"frontend", r"backend", r"fullstack", r"full-stack",
+        r"devops", r"cloud", r"systems", r"python", r"react", r"node", r"cpp", r"c\+\+",
+        r"firmware", r"embedded", r"qa automation", r"analyst", r"intern"
+    ]
+
+    for np in non_tech_patterns:
+        if re.search(np, subject, re.IGNORECASE):
+            has_tech = any(re.search(tp, subject, re.IGNORECASE) for tp in tech_patterns)
+            if not has_tech:
+                return False
+
     ats_domains = [
         "linkedin.com", "greenhouse.io", "lever.co", "myworkday.com",
         "ashbyhq.com", "smartrecruiters.com", "icims.com", "bamboohr.com",
@@ -168,7 +188,6 @@ def is_job_related_email(subject: str, sender: str, body: str) -> bool:
     if any(d in sender.lower() for d in ats_domains):
         return True
 
-    # Check signal keywords
     all_kws = INTERVIEW_KEYWORDS + ASSESSMENT_KEYWORDS + ACTION_FORM_KEYWORDS + OFFER_KEYWORDS
     for kw in all_kws:
         if re.search(kw, combined, re.IGNORECASE):

@@ -53,6 +53,50 @@ CANDIDATE_12TH = 72.2
 CANDIDATE_BATCH = 2027
 CANDIDATE_BRANCH = "CSE (AI/ML)"
 
+CANCELED_REASONS = []
+
+def load_applied_companies() -> list[dict]:
+    p = Path(__file__).resolve().parent.parent / "applied_campus_drives.json"
+    if not p.exists():
+        p = Path("applied_campus_drives.json")
+    if p.exists():
+        try:
+            with open(p, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return []
+
+APPLIED_COMPANIES = load_applied_companies()
+
+def match_applied_company(text: str) -> tuple[bool, str, dict]:
+    text_lower = text.lower()
+    for item in APPLIED_COMPANIES:
+        cname = item["company"]
+        cname_lower = cname.lower()
+        # Direct phrase match (e.g. 'work india', 'apple', 'zomato', 'infosys', 'juspay', 'capgemini')
+        if re.search(r"\b" + re.escape(cname_lower) + r"\b", text_lower):
+            return True, cname, item
+
+        # Handle LTM / Mindtree alias
+        if cname == "LTM" and ("mindtree" in text_lower or "lti" in text_lower):
+            return True, cname, item
+
+        # Match distinct brand tokens (at least 4 chars and non-generic)
+        c_clean = re.sub(r"[^a-zA-Z0-9\s]", " ", cname).strip()
+        tokens = [
+            t.lower() for t in c_clean.split()
+            if len(t) >= 4 and t.lower() not in [
+                "and", "the", "for", "ltd", "pvt", "services", "solutions", "technologies",
+                "group", "india", "global", "centre", "work", "food", "small", "finance", "bank"
+            ]
+        ]
+        if tokens:
+            first = tokens[0]
+            if len(first) >= 4 and re.search(r"\b" + re.escape(first) + r"\b", text_lower):
+                return True, cname, item
+    return False, "", {}
+
 # High-priority placement trigger keywords
 PLACEMENT_KEYWORDS = [
     r"god\s*bless\s*you",
@@ -120,6 +164,19 @@ DEADLINE_PATTERN = re.compile(
     re.IGNORECASE,
 )
 BATCH_PATTERN = re.compile(r"\b(202[4-9])\b")
+
+VENUE_PATTERN = re.compile(
+    r"(?:venue|location|reporting\s*hall|reporting\s*venue|room|audi|auditorium)\s*[:\-–—]?\s*([A-Za-z0-9\s\-_,\(\)/]+?)(?:\.|\n|\r|<|$)",
+    re.IGNORECASE,
+)
+REPORTING_TIME_PATTERN = re.compile(
+    r"(?:reporting\s*time|time\s*of\s*reporting|starts\s*at|scheduled\s*(?:on|at))\s*[:\-–—]?\s*([0-9]{1,2}(?::[0-9]{2})?\s*(?:am|pm|ist|hours?)|\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}[^\n\r,;\.<]*)",
+    re.IGNORECASE,
+)
+MEETING_URL_PATTERN = re.compile(
+    r"https?://(?:meet\.google\.com/[a-zA-Z0-9_\-]+|stream\.meet\.google\.com/[^\s\"'>]+|zoom\.us/j/[0-9]+[^\s\"'>]*|teams\.microsoft\.com/[^\s\"'>]+)",
+    re.IGNORECASE,
+)
 
 
 def clean_text(raw_str: str) -> str:
@@ -298,6 +355,25 @@ def parse_placement_email(subject: str, sender: str, body: str, date_str: str = 
             eligible = False
             ineligible_reasons.append(f"10th Cutoff {cutoff_10th}% > {CANDIDATE_10TH}%")
 
+    non_tech_keywords = [
+        r"\bsales\b", r"business development", r"\bbda\b", r"\bbdr\b", r"\bsdr\b",
+        r"telesales", r"telecaller", r"telemarketing", r"relationship manager",
+        r"customer support", r"customer care", r"voice process", r"\bbpo\b",
+        r"human resources", r"\bhr\b", r"recruiter", r"content writer", r"copywriter",
+        r"teacher", r"teaching", r"tutor", r"faculty"
+    ]
+    tech_keywords = [
+        r"developer", r"engineer", r"software", r"programmer", r"coding",
+        r"ai\b", r"ml\b", r"data science", r"data engineer", r"sde", r"sdet",
+        r"frontend", r"backend", r"fullstack", r"systems", r"devops", r"cloud"
+    ]
+
+    is_non_tech = any(re.search(nw, subject, re.IGNORECASE) for nw in non_tech_keywords)
+    has_tech_kw = any(re.search(tw, subject, re.IGNORECASE) for tw in tech_keywords)
+    if is_non_tech and not has_tech_kw:
+        eligible = False
+        ineligible_reasons.append("Non-Tech Role Filtered")
+
     if eligible:
         eligibility_note = "Eligible"
         if eligibility_notes:
@@ -385,12 +461,31 @@ def parse_placement_email(subject: str, sender: str, body: str, date_str: str = 
                     shortlist_evidence = f"{loc} ({ident})"
                     break
 
+    # 4. Check if this email relates to a company Parth already applied to
+    is_applied, applied_name, applied_meta = match_applied_company(f"{subject} {company_name} {body}")
+
+    # 5. Extract Venue, Reporting Time, and Meeting Streams
+    venue_match = VENUE_PATTERN.search(body)
+    venue = venue_match.group(1).strip() if venue_match else ""
+
+    reporting_match = REPORTING_TIME_PATTERN.search(body)
+    reporting_time = reporting_match.group(1).strip() if reporting_match else ""
+
+    meeting_match = MEETING_URL_PATTERN.search(body)
+    meeting_url = meeting_match.group(0) if meeting_match else ""
+
     return {
         "subject": subject,
         "sender": sender,
         "date": date_str or datetime.now().strftime("%Y-%m-%d %H:%M"),
         "company": company_name,
         "drive_type": drive_type,
+        "venue": venue,
+        "reporting_time": reporting_time,
+        "meeting_url": meeting_url,
+        "is_applied_company": is_applied,
+        "applied_company": applied_name,
+        "applied_meta": applied_meta,
         "is_shortlist_announcement": is_shortlist,
         "is_candidate_shortlisted": is_candidate_shortlisted,
         "shortlist_evidence": shortlist_evidence,
@@ -405,6 +500,15 @@ def parse_placement_email(subject: str, sender: str, body: str, date_str: str = 
 
 def format_notification(parsed: dict) -> str:
     """Format structured email into a high-visibility terminal alert."""
+    event_details = []
+    if parsed.get("venue"):
+        event_details.append(f"• Venue / Location: {parsed['venue']}")
+    if parsed.get("reporting_time"):
+        event_details.append(f"• Reporting Time:   {parsed['reporting_time']}")
+    if parsed.get("meeting_url"):
+        event_details.append(f"• Meeting / Stream: {parsed['meeting_url']}")
+    details_block = ("\n" + "\n".join(event_details)) if event_details else ""
+
     if parsed["is_candidate_shortlisted"]:
         return (
             f"\n{'#'*74}\n"
@@ -412,10 +516,23 @@ def format_notification(parsed: dict) -> str:
             f"{'#'*74}\n"
             f"• Candidate:        Parth Mishra | Reg: {CANDIDATE_REG_NO} | Neo ID: {CANDIDATE_NEO_ID}\n"
             f"• Found In:         {parsed['shortlist_evidence']}\n"
-            f"• Drive / Subject:  {parsed['subject']}\n"
+            f"• Drive / Subject:  {parsed['subject']}{details_block}\n"
             f"• Links / Info:     {parsed['registration_link']}\n"
             f"• Action Required:  Check next round schedule (Assessment / Technical Interview)!\n"
             f"{'#'*74}\n"
+        )
+
+    if parsed.get("is_applied_company"):
+        return (
+            f"\n{'*'*70}\n"
+            f"🌟 [CRITICAL PRIORITY: APPLIED COMPANY DRIVE UPDATE] 🌟\n"
+            f"• Company:          {parsed['applied_company'].upper()}\n"
+            f"• Your Target Role: {parsed['applied_meta'].get('role', 'Applied')}\n"
+            f"• Target Package:   {parsed['applied_meta'].get('package', 'N/A')}\n"
+            f"• Drive Type:       {parsed['drive_type']}\n"
+            f"• Subject:          {parsed['subject']}{details_block}\n"
+            f"• Details / Link:   {parsed['registration_link']}\n"
+            f"{'*'*70}\n"
         )
 
     status_icon = "[ELIGIBLE]" if parsed["eligible"] else "[INELIGIBLE]"
@@ -426,7 +543,7 @@ def format_notification(parsed: dict) -> str:
         f"• Drive Type:       {parsed['drive_type']}\n"
         f"• Package (CTC):    {parsed['ctc']}\n"
         f"• Eligibility:      {parsed['eligibility_note']}\n"
-        f"• Deadline:         {parsed['deadline']}\n"
+        f"• Deadline:         {parsed['deadline']}{details_block}\n"
         f"• Apply / Register: {parsed['registration_link']}\n"
         f"• Email Subject:    {parsed['subject']}\n"
         f"{'='*70}\n"
@@ -606,25 +723,25 @@ def test_mock_email():
     sample_body = """
     Dear Students,
     May God Bless You.
-    
+
     We are pleased to announce that Cisco Systems is visiting our campus for the 2027 Graduating Batch
     for the role of Software Engineer I (CDC Drive).
-    
+
     Eligibility Criteria:
     - B.Tech (CSE / AIML / ECE)
     - CGPA Cutoff: 8.00 and above (No active standing arrears)
     - Batch: 2027
-    
+
     Package Details:
     - CTC: 15.0 LPA (Fixed + Stocks)
     - Internship Stipend: 75,000 per month
-    
+
     Deadline for Registration:
     - Last date to apply: 02 October 2026, 11:59 PM IST (Strict deadline)
-    
+
     Registration Form Link:
     https://forms.gle/xYz987CiscoVITBhopal2027
-    
+
     Best Regards,
     Placement & Training Cell
     VIT Bhopal University
@@ -643,7 +760,7 @@ def test_mock_shortlist():
     ws.append([1, "V8N2K1A4", "23BCE10101", "Aarav Sharma", "CSE", "Shortlisted for Interview"])
     ws.append([2, "V4V7F4Z1", "23BAI10539", "Parth Mishra", "CSE (AI/ML)", "Shortlisted for Interview"])
     ws.append([3, "V1P9L5X2", "23BME10342", "Rohan Verma", "ME", "Shortlisted for Interview"])
-    
+
     buf = io.BytesIO()
     wb.save(buf)
     excel_bytes = buf.getvalue()
@@ -652,13 +769,13 @@ def test_mock_shortlist():
     sample_sender = "placement.drive@vitbhopal.ac.in"
     sample_body = """
     Dear Students,
-    
+
     Please find attached the list of students shortlisted for the Round 1 Technical Interview
     for Oracle Cloud SDE Drive.
-    
+
     Interviews are scheduled for tomorrow from 10:00 AM onwards.
     Check the attached Excel file for your interview time slot and meeting link.
-    
+
     Regards,
     Neo PAT Cell, VIT Bhopal
     """
