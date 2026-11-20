@@ -1,0 +1,26 @@
+{
+  "name": "Parth Mishra",
+  "email": "parthmishra9942@gmail.com",
+  "phone": "+91-7985982208",
+  "university": "VIT Bhopal University",
+  "degree": "B.Tech Computer Science & Engineering (AI/ML)",
+  "batch": "2023-2027",
+  "graduating_year": 2027,
+  "cgpa": "8.70",
+  "dsa_solved": "250+",
+  "coding_profiles": {
+    "leetcode": "https://leetcode.com/u/parth213g",
+    "github": "https://github.com/parthmishra9942",
+    "portfolio": "https://parthh.runs-on.dev"
+  },
+  "core_competencies": [
+    "Agentic AI (LangGraph, CrewAI, AutoGen, MCP)",
+    "Generative AI & LLMs (RAG, Ollama, Hugging Face, Prompt Engineering)",
+    "Backend Engineering (Python, FastAPI, Flask, SQL, PostgreSQL)",
+    "Full-Stack Web (React, Next.js, Node.js)",
+    "Software Testing & QA (SDLC, STLC, API Testing with Postman)",
+    "Data Structures & Algorithms (250+ problems solved)"
+  ],
+  "active_resume_path": "C:\\Users\\parth\\Downloads\\Parth_Mishra_Resume_Enhanced.pdf",
+  "master_resume_path_preserved": "C:\\Users\\parth\\Downloads\\Parth_Mishra_Executive_Resume.pdf"
+}

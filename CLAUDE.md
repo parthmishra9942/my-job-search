@@ -17,7 +17,7 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 - **Location:** Bhopal, India (Open to Remote, Hybrid, and On-site opportunities)
 - **Phone:** +91-7985982208
 - **Email:** parthmishra9942@gmail.com
-- **Portfolio:** https://ai-portfolio-beige-xi.vercel.app/
+- **Portfolio:** https://parthh.runs-on.dev/
 - **LinkedIn:** https://linkedin.com/in/parth-mishra-4b7578242
 - **GitHub:** https://github.com/parthmishra9942
 - **LeetCode:** https://leetcode.com/u/parth213g
@@ -33,7 +33,7 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 
 ### Education
 - **B.Tech in Computer Science Engineering (Artificial Intelligence & Machine Learning)** (2023 - Expected 2027) - VIT Bhopal University
-  - CGPA: 8.67
+  - CGPA: 8.70
   - Focus: Data Structures & Algorithms, Systems Programming, Artificial Intelligence & Machine Learning
   - Achievements: Pattern-wise DSA mastery (Two Pointers, Sliding Window, Prefix Sum, Kadane's Algorithm) with consistent practice on LeetCode
 
@@ -58,7 +58,7 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 
 ### Awards & Achievements
 - **Competitive Programming & Problem Solving:** Solved 200+ algorithmic problems across LeetCode, GeeksforGeeks, and HackerRank (pattern-wise mastery: Two Pointers, Sliding Window, Prefix Sum, Kadane's Algorithm, Binary Search, Trees, Graphs, Hashing). Profile: leetcode.com/u/parth213g
-- **Academic Standing:** CGPA: 8.67 in B.Tech CSE (AI/ML) at VIT Bhopal University
+- **Academic Standing:** CGPA: 8.70 in B.Tech CSE (AI/ML) at VIT Bhopal University
 - **Security Incident Resolution:** Independently identified and resolved exposed production database credentials and API secrets in a repository by immediate credential rotation and moving secrets to environment variables
 
 ### Behavioral Profile

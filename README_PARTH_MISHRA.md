@@ -67,7 +67,7 @@ This repository houses the personal, autonomous career and campus placement work
 ### 1. Campus Placement "God Bless You" Monitor (`tools/college_placement_inbox_monitor.py`)
 - **IMAP Protocol Daemon:** Establishes secure SSL connections to the college email infrastructure.
 - **Pattern Matching:** Filters through hundreds of circulars to flag authentic placement notifications signed with standard departmental sign-offs (*"God Bless You"*, *"Best Wishes"*, *"PAT Office"*).
-- **Eligibility & Shortlist Verification:** Automatically cross-references eligibility cutoffs against Parth's credentials (CGPA 8.67, B.Tech CSE AI/ML) and parses attached `.xlsx` / Google Sheets for registration number `23BAI10539`.
+- **Eligibility & Shortlist Verification:** Automatically cross-references eligibility cutoffs against Parth's credentials (CGPA 8.70, B.Tech CSE AI/ML) and parses attached `.xlsx` / Google Sheets for registration number `23BAI10539`.
 - **Urgent Link Extraction:** Surfaces mandatory registration forms (e.g., Neo PAT links) before 2-to-4 hour closing deadlines.
 
 ### 2. Multi-Platform Job Scraper (`tools/multi_platform_scraper.py`)
@@ -89,7 +89,7 @@ This repository houses the personal, autonomous career and campus placement work
 
 - **Degree:** B.Tech in Computer Science & Engineering (Specialization: AI/ML)
 - **Institution:** VIT Bhopal University (Batch 2023–2027)
-- **Academic Standing:** CGPA 8.67 / 10.0
+- **Academic Standing:** CGPA 8.70 / 10.0
 - **Algorithmic Problem Solving:** 200+ problems solved across LeetCode, GeeksforGeeks, and HackerRank (Two Pointers, Sliding Window, Trees, Graphs, DP).
 - **Certifications:**
   - *Oracle Certified Foundations Associate — Agentic AI* (Oracle University, 2026)

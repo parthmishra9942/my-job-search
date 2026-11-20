@@ -320,7 +320,7 @@ python tools/generate_linkedin_video.py
 This repository's showcased candidate profile is configured for **Parth Mishra**.
 
 - **Education:** B.Tech Computer Science & Engineering (AI/ML), VIT Bhopal University (2023–2027)
-- **CGPA:** **8.67**
+- **CGPA:** **8.70**
 - **Competitive programming:** 200+ algorithmic problems solved across LeetCode, GeeksforGeeks, and HackerRank, covering topics such as two pointers, sliding windows, trees, graphs, and dynamic programming.
 
 ### Certifications

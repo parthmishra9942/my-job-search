@@ -75,7 +75,7 @@ Expected output: `Output written on main_<company>_<role>.pdf (2 pages, ...)`. A
 \address{Bhopal, India}{}{}
 \phone[mobile]{+91 7985982208}
 \email{parthmishra9942@gmail.com}
-\extrainfo{\href{https://linkedin.com/in/parth-mishra-4b7578242}{LinkedIn}, \href{https://github.com/parthmishra9942}{GitHub}, \href{https://ai-portfolio-beige-xi.vercel.app/}{Portfolio}}
+\extrainfo{\href{https://linkedin.com/in/parth-mishra-4b7578242}{LinkedIn}, \href{https://github.com/parthmishra9942}{GitHub}, \href{https://parthh.runs-on.dev/}{Portfolio}}
 
 \begin{document}
 \makecvtitle
