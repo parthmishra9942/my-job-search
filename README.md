@@ -2,7 +2,7 @@
 
 > **Engineered by [Parth Mishra](https://github.com/parthmishra9942)**  
 > *Final-Year B.Tech Computer Science Engineering (AI/ML) @ VIT Bhopal University*  
-> **Connect:** [LinkedIn](https://linkedin.com/in/parth-mishra-4b7578242) | [Portfolio](https://parthh.runs-on.dev/) | [LeetCode](https://leetcode.com/u/parth213g) | [Email](mailto:parthmishra9942@gmail.com)
+> **Connect:** [LinkedIn](https://linkedin.com/in/parth-mishra-cse) | [Portfolio](https://parthh.runs-on.dev/) | [LeetCode](https://leetcode.com/u/parth213g) | [Email](mailto:parthmishra9942@gmail.com)
 
 <p align="center">
   <img src="assets/mascot/pip_flight_loop.gif" alt="Autonomous Career Engine Mascot" width="160">
@@ -93,6 +93,36 @@ The architecture emphasizes deterministic workflows and configurable rules rathe
 
 ---
 
+## 🧭 How It Works: Agents Prepare, a Human Decides
+
+The agents (Claude Code, with Google Antigravity as a second agent driver) do the routine work. Every action that is hard to undo waits for an explicit approval.
+
+| Step | What the agent does | Who decides |
+|:--|:--|:--|
+| 📥 **Read** | Reads the college and personal inboxes **read-only**, pulls out deadlines, eligibility and shortlists | Nobody. Reading never changes anything |
+| 🔎 **Source** | Polls Ashby, Greenhouse and Lever JSON APIs, scores each role for fit, drops roles under the pay floor | You shortlist |
+| 📋 **Queue** | Writes one line per job to an approval queue with what is still missing | You approve by number |
+| ✍️ **Fill** | Fills the application form from a verified profile and **stops before Submit** | You sign in, solve captchas and press Submit |
+| ✅ **Confirm** | Reads the confirmation email and marks the tracker row *Applied* | Automatic, only on a matching email |
+| 📬 **Follow up** | Sends due follow-ups and skips anyone who replied, bounced or has another message on the thread | Standing approval, with those skips as the safety net |
+
+**Ground rules the agents follow:** never type or store passwords or OTPs, never create accounts, never invent facts for a resume or form, never submit or send without approval, never take tests for the candidate.
+
+### 🛡️ When it went wrong, and what changed
+
+Real failures from running this pipeline. Each one became a permanent guardrail.
+
+| What went wrong | What changed |
+|:--|:--|
+| Two confirmation emails for one role marked **three** roles at that company as *Applied* | The matcher now reads the role named in the email and marks only matching rows |
+| After a browser tab vanished, the agent offered to **refill forms that were already submitted** | The tracker is the source of truth. Check confirmations and the queue first, then ask once. Never refill |
+| A hand-off note listed **benchmark numbers that were never measured** as my own metrics | The resume uses only numbers that were run and are backed by code. Unverified claims are marked "do not use" |
+| A misaligned ID column in a sheet matched **the wrong student** | Shortlists match on ID, roll number and name together |
+| A job poller sorted by *updated* time, so old edited jobs looked new | It now uses first-published time. The "fresh" count dropped by half |
+| A salary estimator listed roles as paid that the posting showed as unpaid | The posting decides, not the estimate |
+
+---
+
 ## ⚡ Core Modules
 
 ### 1. Multi-Platform Job Scraper
@@ -147,7 +177,15 @@ The monitoring workflow helps manage job-search communications and follow-up tas
 - Supports application tracking through `job_search_tracker.csv`.
 - Can integrate with optional text-to-speech notifications where configured.
 
-### 5. Portal CLI Type Checking
+### 5. Confirmation Sync, To-Do List and ATS Poller
+
+**Files:** `tools/sync_applied.py`, `tools/todo.py`, `tools/ats_api_poller.py`
+
+- **`sync_applied.py`:** reads confirmation emails (read-only) and marks the matching tracker row as applied. It matches on the company **and** the role named in the email, and each message is used only once. Set `JOB_HUNT_DIR` to point it at your private data folder.
+- **`todo.py`:** a markdown checklist (`TODO.md`, kept out of git) with `show`, `add`, `done` and `undo`. A prompt hook hands the list to the agent on every message, so deadlines are not forgotten.
+- **`ats_api_poller.py`:** polls the Ashby, Greenhouse and Lever JSON endpoints directly, with no HTML scraping, and de-duplicates against a local SQLite table of seen jobs.
+
+### 6. Portal CLI Type Checking
 
 **Portal configurations:**
 - `.agents/skills/jobbank-search/cli/tsconfig.json`
@@ -321,7 +359,7 @@ This repository's showcased candidate profile is configured for **Parth Mishra**
 
 - **Education:** B.Tech Computer Science & Engineering (AI/ML), VIT Bhopal University (2023–2027)
 - **CGPA:** **8.70**
-- **Competitive programming:** 200+ algorithmic problems solved across LeetCode, GeeksforGeeks, and HackerRank, covering topics such as two pointers, sliding windows, trees, graphs, and dynamic programming.
+- **Competitive programming:** 350+ algorithmic problems solved across LeetCode, GeeksforGeeks, and HackerRank, covering topics such as two pointers, sliding windows, trees, graphs, and dynamic programming.
 
 ### Certifications
 

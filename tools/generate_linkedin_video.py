@@ -421,7 +421,7 @@ def render_scene_5(frame_idx):
     draw.rounded_rectangle([300, 700, 1620, 870], radius=12, fill=(16, 24, 38), outline=ACCENT_GREEN, width=1)
     draw.text((340, 735), "Parth Mishra  |  B.Tech Computer Science (AI/ML)  |  VIT Bhopal", fill=TEXT_WHITE, font=font_subheading)
     draw.text((340, 780), "GitHub: github.com/parthmishra9942/my-job-search", fill=ACCENT_CYAN, font=font_body)
-    draw.text((340, 815), "Portfolio: ai-portfolio-beige-xi.vercel.app  •  LinkedIn: in/parth-mishra-4b7578242", fill=TEXT_MUTED, font=font_body)
+    draw.text((340, 815), "Portfolio: parthh.runs-on.dev  •  LinkedIn: in/parth-mishra-cse", fill=TEXT_MUTED, font=font_body)
 
     return img
 

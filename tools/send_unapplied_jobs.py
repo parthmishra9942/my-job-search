@@ -37,7 +37,7 @@ Key highlights of my technical background:
 I am eager to contribute directly to HackElite's production AI solutions and am available to work onsite in Noida.
 
 Please find attached my executive resume. You can explore my live demos and project repositories below:
-• Portfolio: https://ai-portfolio-beige-xi.vercel.app/
+• Portfolio: https://parthh.runs-on.dev/
 • GitHub: https://github.com/parthmishra9942
 • LeetCode: https://leetcode.com/u/parth213g
 
@@ -72,7 +72,7 @@ Why I would be a great fit for Greenpoint Global:
 
 Please find attached my resume for your review. My technical portfolio and GitHub repositories are linked below:
 • GitHub: https://github.com/parthmishra9942
-• Portfolio: https://ai-portfolio-beige-xi.vercel.app/
+• Portfolio: https://parthh.runs-on.dev/
 
 Thank you for your time and consideration. I look forward to hearing from you regarding the next steps.
 
@@ -105,7 +105,7 @@ Key qualifications:
 Please find attached my updated resume for your review.
 
 • GitHub: https://github.com/parthmishra9942
-• Portfolio: https://ai-portfolio-beige-xi.vercel.app/
+• Portfolio: https://parthh.runs-on.dev/
 
 Thank you for your consideration. I look forward to the opportunity to discuss my qualifications with your team.
 
@@ -136,7 +136,7 @@ What I bring to the role:
 • High Ownership: Proactive self-starter with excellent communication skills, comfortable interacting directly with executive leadership.
 
 Please find attached my resume for your consideration. You can explore my live AI projects at:
-• Portfolio: https://ai-portfolio-beige-xi.vercel.app/
+• Portfolio: https://parthh.runs-on.dev/
 • GitHub: https://github.com/parthmishra9942
 
 Thank you, and I look forward to discussing how I can support Blackbucks Education's AI initiatives.

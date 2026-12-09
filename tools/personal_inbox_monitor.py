@@ -402,26 +402,34 @@ def check_live_personal_inbox(config: dict):
     found_notifications = []
     history_file = Path("personal_application_history.json")
 
-    # Pass 1: Quick Header Pre-filter
+    # Pass 1: Quick Header Pre-filter (Batched in chunks of 50 for 50x speedup)
     candidates = []
-    for uid in new_uids:
-        status, data = mail.uid("fetch", str(uid), "(BODY.PEEK[HEADER.FIELDS (SUBJECT FROM DATE)])")
+    chunk_size = 50
+    for i in range(0, len(new_uids), chunk_size):
+        chunk = new_uids[i:i + chunk_size]
+        uid_str = ",".join(str(u) for u in chunk)
+        status, data = mail.uid("fetch", uid_str, "(BODY.PEEK[HEADER.FIELDS (SUBJECT FROM DATE)])")
         if status != "OK" or not data:
             continue
-        header_text = data[0][1].decode("utf-8", errors="replace")
-        subj_match = re.search(r"Subject:\s*(.*)", header_text, re.IGNORECASE)
-        from_match = re.search(r"From:\s*(.*)", header_text, re.IGNORECASE)
-        date_match = re.search(r"Date:\s*(.*)", header_text, re.IGNORECASE)
+        for item in data:
+            if not isinstance(item, tuple) or len(item) < 2:
+                continue
+            header_text = item[1].decode("utf-8", errors="replace")
+            uid_m = re.search(r"UID\s+(\d+)", item[0].decode("utf-8", errors="ignore"))
+            uid_val = int(uid_m.group(1)) if uid_m else chunk[0]
+            subj_match = re.search(r"Subject:\s*(.*)", header_text, re.IGNORECASE)
+            from_match = re.search(r"From:\s*(.*)", header_text, re.IGNORECASE)
+            date_match = re.search(r"Date:\s*(.*)", header_text, re.IGNORECASE)
 
-        raw_subj = subj_match.group(1).strip() if subj_match else ""
-        raw_sender = from_match.group(1).strip() if from_match else ""
-        raw_date = date_match.group(1).strip() if date_match else ""
+            raw_subj = subj_match.group(1).strip() if subj_match else ""
+            raw_sender = from_match.group(1).strip() if from_match else ""
+            raw_date = date_match.group(1).strip() if date_match else ""
 
-        subj = decode_mime_header(raw_subj)
-        sender = decode_mime_header(raw_sender)
+            subj = decode_mime_header(raw_subj)
+            sender = decode_mime_header(raw_sender)
 
-        if is_job_related_email(subj, sender, ""):
-            candidates.append((uid, subj, sender, raw_date))
+            if is_job_related_email(subj, sender, ""):
+                candidates.append((uid_val, subj, sender, raw_date))
 
     if not candidates:
         print(f"Checked {len(new_uids)} new email(s): None were job/recruiter related (personal noise filtered out).", flush=True)

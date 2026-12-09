@@ -125,3 +125,52 @@ company_research/*.json
 
 # Brainstorm mockups (superpowers visual companion) - never ship
 .superpowers/
+
+# ---------------------------------------------------------------------------
+# Private job-hunt data: never publish (other students' shortlists, mailbox
+# dumps, sessions, local databases, one-off bulk-mail scripts)
+# ---------------------------------------------------------------------------
+TODO.md
+/*.xlsx
+/*.csv
+/*.docx
+/*.db
+/*.bak
+/*.txt
+/*.json
+/*_dump*.json
+/forge/
+/kimi_bridge/
+/mayacardio/
+/linkedin-skills/
+/hr_it_helpdesk_agent/
+/documents/agentplace_test_task/
+/pipelines/
+/*.py
+tools/*.xlsx
+tools/*.json
+tools/*.csv
+tools/*.html
+tools/*.txt
+tools/dispatch_*.py
+tools/send_*gbu*.py
+tools/send_*god_bless*.py
+tools/send_*batch*.py
+tools/send_oct*.py
+tools/send_nov*.py
+tools/send_*application*.py
+tools/inspect_*.py
+tools/check_*.py
+tools/read_*.py
+tools/scan_*.py
+tools/parse_*.py
+tools/extract_*.py
+tools/print_*.py
+tools/find_*.py
+tools/dump_*.py
+tools/test_*.py
+tools/submit_*.py
+tools/log_*.py
+tools/*cookies*.py
+tools/*neopat*.py
+tools/*linkedin*.py

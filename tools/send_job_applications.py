@@ -32,7 +32,7 @@ Why I am an exceptional fit for Lab3’s agentic systems:
 • Hands-On Software Engineering: 250+ LeetCode problems solved, clean code discipline, and scalable API backend development.
 
 Please find attached my executive resume. You can explore my live demos and code implementations below:
-• Portfolio: https://ai-portfolio-beige-xi.vercel.app/
+• Portfolio: https://parthh.runs-on.dev/
 • GitHub: https://github.com/parthmishra9942
 • LeetCode: https://leetcode.com/u/parth213g
 
@@ -63,7 +63,7 @@ Why I would be an immediate contributor to CodeHurdle:
 • Hands-on Mindset: Comfortable with Docker containerization, REST/WebSocket paradigms, and shipping clean, maintainable code.
 
 Please find attached my resume. You can explore my live code repositories and demos below:
-• Portfolio: https://ai-portfolio-beige-xi.vercel.app/
+• Portfolio: https://parthh.runs-on.dev/
 • GitHub: https://github.com/parthmishra9942
 • LeetCode: https://leetcode.com/u/parth213g
 
@@ -99,7 +99,7 @@ Key highlights of my background:
 I am eager to contribute to Aptino’s AI engineering initiatives and can join immediately.
 
 Please find attached my updated executive resume for your review. You can also explore my portfolio and code repositories below:
-• Portfolio: https://ai-portfolio-beige-xi.vercel.app/
+• Portfolio: https://parthh.runs-on.dev/
 • GitHub: https://github.com/parthmishra9942
 • LeetCode: https://leetcode.com/u/parth213g
 
@@ -135,7 +135,7 @@ Why I would be a great fit for Makonis Software:
 Please find attached my resume detailing my technical projects and academic background. 
 
 • GitHub: https://github.com/parthmishra9942
-• Portfolio: https://ai-portfolio-beige-xi.vercel.app/
+• Portfolio: https://parthh.runs-on.dev/
 • LeetCode: https://leetcode.com/u/parth213g
 
 Thank you for your consideration. I look forward to hearing from your team regarding next steps.

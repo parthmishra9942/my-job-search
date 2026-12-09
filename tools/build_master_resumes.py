@@ -140,7 +140,7 @@ def build_ai_resume(output_path: Path):
     contact_line = (
         'Bhopal, India (Open to Pan-India & Remote) &bull; +91-7985982208 &bull; '
         '<a href="mailto:parthmishra9942@gmail.com"><font color="#0284c7"><u>parthmishra9942@gmail.com</u></font></a> &bull; '
-        '<a href="https://linkedin.com/in/parth-mishra-4b7578242"><font color="#0284c7"><u>linkedin.com/in/parth-mishra</u></font></a> &bull; '
+        '<a href="https://linkedin.com/in/parth-mishra-cse"><font color="#0284c7"><u>linkedin.com/in/parth-mishra</u></font></a> &bull; '
         '<a href="https://github.com/parthmishra9942"><font color="#0284c7"><u>github.com/parthmishra9942</u></font></a> &bull; '
         '<a href="https://parthh.runs-on.dev"><font color="#0284c7"><u>parthh.runs-on.dev</u></font></a> &bull; '
         '<a href="https://leetcode.com/u/parth213g"><font color="#0284c7"><u>leetcode.com/u/parth213g</u></font></a>'
@@ -277,7 +277,7 @@ def build_fullstack_resume(output_path: Path):
     contact_line = (
         'Bhopal, India (Open to Pan-India & Remote) &bull; +91-7985982208 &bull; '
         '<a href="mailto:parthmishra9942@gmail.com"><font color="#0284c7"><u>parthmishra9942@gmail.com</u></font></a> &bull; '
-        '<a href="https://linkedin.com/in/parth-mishra-4b7578242"><font color="#0284c7"><u>linkedin.com/in/parth-mishra</u></font></a> &bull; '
+        '<a href="https://linkedin.com/in/parth-mishra-cse"><font color="#0284c7"><u>linkedin.com/in/parth-mishra</u></font></a> &bull; '
         '<a href="https://github.com/parthmishra9942"><font color="#0284c7"><u>github.com/parthmishra9942</u></font></a> &bull; '
         '<a href="https://parthh.runs-on.dev"><font color="#0284c7"><u>parthh.runs-on.dev</u></font></a> &bull; '
         '<a href="https://leetcode.com/u/parth213g"><font color="#0284c7"><u>leetcode.com/u/parth213g</u></font></a>'
