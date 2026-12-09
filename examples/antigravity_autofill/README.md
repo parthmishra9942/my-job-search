@@ -11,12 +11,13 @@ Full video: [media/autofill_demo.mp4](../../media/autofill_demo.mp4)
 - Sets values through the browser's native setter and fires `input` and `change` events, so React-style controlled forms register the edit (a plain `el.value = x` is often wiped).
 - Never guesses: an empty or missing profile value leaves the field alone, and required fields still empty are outlined amber for the human.
 - Never overwrites text already in a field, never clicks Submit, never signs in, never types a password or one-time code.
-- Skips a URL already in `applications_log.csv`, so a job is not filled twice.
+- Drafted answers (for example an essay question) are typed only after you approve the exact text: `--propose "why=Your draft"` prints it and waits for a literal `yes`.
+- Skips a URL already in `applications_log.csv`. A job is logged only when you press Enter after submitting yourself, so filling alone does not mark it done.
 
 ## Try it (no personal data needed)
 ```powershell
 python examples/antigravity_autofill/run_demo.py        # records media/autofill_demo.*
-python -m pytest tests/test_antigravity_autofill.py      # 7 behaviour tests in headless Chromium
+python -m pytest tests/test_antigravity_autofill.py      # behaviour tests in headless Chromium
 ```
 Requires `pip install playwright` and `playwright install chromium`; ffmpeg for the video conversion.
 

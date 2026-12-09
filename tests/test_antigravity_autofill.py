@@ -87,6 +87,39 @@ class AutofillBehaviour(unittest.TestCase):
         page.close()
 
 
+@unittest.skipIf(sync_playwright is None, "playwright is not installed")
+class ApprovalGate(AutofillBehaviour):
+    def test_answer_typed_only_after_exact_yes(self):
+        page, _, _ = self.run_fill()
+        typed = autofill_engine.type_approved_answers(page, {"why": "My draft."}, ask=lambda _: "yes")
+        self.assertEqual(typed, ["why"])
+        self.assertEqual(page.input_value("#why"), "My draft.")
+        page.close()
+
+    def test_anything_but_yes_leaves_field_empty(self):
+        page, _, _ = self.run_fill()
+        for reply in ("", "no", "y", "ok"):
+            typed = autofill_engine.type_approved_answers(page, {"why": "My draft."}, ask=lambda _: reply)
+            self.assertEqual(typed, [])
+        self.assertEqual(page.input_value("#why"), "")
+        page.close()
+
+
+class LogHandling(unittest.TestCase):
+    def test_url_is_skipped_only_after_it_was_logged(self):
+        import tempfile
+
+        original = autofill_engine.LOG_PATH
+        autofill_engine.LOG_PATH = Path(tempfile.mkdtemp()) / "log.csv"
+        try:
+            url = "https://example.com/job/1"
+            self.assertFalse(autofill_engine.already_logged(url))  # filling alone does not log
+            autofill_engine.log_application("Co", "Role", url)
+            self.assertTrue(autofill_engine.already_logged(url))
+        finally:
+            autofill_engine.LOG_PATH = original
+
+
 class ProfileHandling(unittest.TestCase):
     def test_example_profile_has_only_placeholder_details(self):
         text = (EXAMPLE / "profile.example.json").read_text(encoding="utf-8")

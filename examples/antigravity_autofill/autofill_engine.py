@@ -62,6 +62,28 @@ def attach_resume(page, profile: dict) -> bool:
     return True
 
 
+def type_approved_answers(page, proposals: dict, ask=input) -> list:
+    """Type a drafted answer into a field ONLY after the human approves that exact text.
+
+    `proposals` maps a field name to proposed text. Each one is shown and needs a literal
+    "yes"; anything else leaves the field empty. Submit is never clicked here.
+    Returns the field names that were typed.
+    """
+    typed = []
+    for name, text in proposals.items():
+        print(f'\nProposed answer for "{name}":\n  {text}')
+        if ask('Type exactly this into the form? Type "yes" to approve: ').strip().lower() != "yes":
+            print("  Not approved, left empty.")
+            continue
+        field = page.locator(f"[name='{name}']")
+        if field.count() == 0:
+            print(f"  No field named {name}, skipped.")
+            continue
+        field.first.fill(text)  # fill() fires input events, so controlled forms see it
+        typed.append(name)
+    return typed
+
+
 def already_logged(url: str) -> bool:
     if not LOG_PATH.exists():
         return False
@@ -78,7 +100,7 @@ def log_application(company: str, role: str, url: str) -> None:
         writer.writerow([date.today().isoformat(), company, role, url])
 
 
-def run(url: str, profile_path: Path | None, channel: str | None) -> int:
+def run(url: str, profile_path: Path | None, channel: str | None, proposals: dict | None = None) -> int:
     from playwright.sync_api import sync_playwright
 
     if already_logged(url):
@@ -98,6 +120,8 @@ def run(url: str, profile_path: Path | None, channel: str | None) -> int:
         print(f"Filled {result['filled']} field(s). Resume attached: {attached}.")
         if result["needsHuman"]:
             print("Needs you: " + ", ".join(result["needsHuman"]))
+        if proposals:
+            type_approved_answers(page, proposals)
         print("\nSTOP. Review the page, solve any captcha, and press Submit yourself.")
         input("Press Enter here after you have submitted (Ctrl+C to abort without logging)... ")
         PROOF_DIR.mkdir(exist_ok=True)
@@ -115,8 +139,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("url", help="job application URL (or a file:// URL)")
     ap.add_argument("--profile", type=Path, help="path to profile.json")
     ap.add_argument("--channel", default=None, help='browser channel, for example "chrome"')
+    ap.add_argument(
+        "--propose", action="append", default=[], metavar="FIELD=TEXT",
+        help="draft an answer for a field; it is typed only after you approve the exact text",
+    )
     args = ap.parse_args(argv)
-    return run(args.url, args.profile, args.channel)
+    proposals = dict(p.split("=", 1) for p in args.propose if "=" in p)
+    return run(args.url, args.profile, args.channel, proposals)
 
 
 if __name__ == "__main__":
