@@ -185,7 +185,15 @@ The monitoring workflow helps manage job-search communications and follow-up tas
 - **`todo.py`:** a markdown checklist (`TODO.md`, kept out of git) with `show`, `add`, `done` and `undo`. A prompt hook hands the list to the agent on every message, so deadlines are not forgotten.
 - **`ats_api_poller.py`:** polls the Ashby, Greenhouse and Lever JSON endpoints directly, with no HTML scraping, and de-duplicates against a local SQLite table of seen jobs.
 
-### 6. Portal CLI Type Checking
+### 6. Human-in-the-Loop Autofill (runnable example)
+
+**Folder:** [`examples/antigravity_autofill/`](examples/antigravity_autofill/)
+
+A sanitized, tested version of the form-fill step: React-safe autofill that never guesses and stops before Submit. Includes a demo form, a recorded video and behaviour tests, all using a placeholder profile.
+
+![autofill demo](media/autofill_demo.gif)
+
+### 7. Portal CLI Type Checking
 
 **Portal configurations:**
 - `.agents/skills/jobbank-search/cli/tsconfig.json`

@@ -1,0 +1,26 @@
+{
+  "_note": "Copy this file to profile.json and replace every value with your own verified details. profile.json is gitignored. A field that is empty or missing is simply skipped, so the autofill never guesses.",
+  "first_name": "Alex",
+  "last_name": "Sample",
+  "full_name": "Alex Sample",
+  "email": "alex.sample@example.com",
+  "phone_intl": "+91 90000 00000",
+  "linkedin": "https://www.linkedin.com/in/alex-sample",
+  "github": "https://github.com/alex-sample",
+  "portfolio": "https://alex-sample.example.com",
+  "college": "Example Institute of Technology",
+  "degree": "B.Tech in Computer Science and Engineering",
+  "cgpa": "8.0",
+  "grad_year": "2027",
+  "city": "Sampleville",
+  "state": "Sample State",
+  "country": "India",
+  "postal_code": "000000",
+  "notice_days": "0",
+  "expected_ctc": "",
+  "resume_path": "",
+  "answers": {
+    "authorized to work": "Yes",
+    "require visa sponsorship": "No"
+  }
+}

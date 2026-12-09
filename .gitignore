@@ -174,3 +174,9 @@ tools/log_*.py
 tools/*cookies*.py
 tools/*neopat*.py
 tools/*linkedin*.py
+
+# Autofill example: personal profile, bookmarklet with embedded details, proofs, log
+examples/antigravity_autofill/profile.json
+examples/antigravity_autofill/bookmarklet.html
+examples/antigravity_autofill/proofs/
+examples/antigravity_autofill/applications_log.csv
